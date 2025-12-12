@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ładowanie → Zdjęcie</title>
+<style>
+    body, html {
+        margin: 0;
+        padding: 0;
+        background: black;
+        overflow: hidden;
+        height: 100%;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    #video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        object-fit: cover;
+        z-index2: 2;
+    }
+
+    #photo {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        object-fit: contain;
+        opacity: 0;
+        z-index: 1;
+        transition: opacity 1s ease-in-out;
+    }
+</style>
+</head>
+<body>
+
+<video id="video" autoplay muted playsinline>
+    <source src="loading2.mp4" type="video/mp4">
+    Twoja przeglądarka nie obsługuje wideo.
+</video>
+
+<img id="photo" src="zdjecie2.jpg" alt="Moje zdjęcie">
+
+<script>
+    const video = document.getElementById('video');
+    const photo = document.getElementById('photo');
+
+    video.onended = () => {
+        video.style.opacity = 0;
+        photo.style.opacity = 1;
+    };
+</script>
+
+</body>
+</html>
